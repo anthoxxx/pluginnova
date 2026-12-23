@@ -1,5 +1,6 @@
 // Bourse - Create by Loris Strange feat Mathéo Mercier
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -177,7 +178,7 @@ namespace Bourse
         private static readonly HttpClient Http = CreateClient();
         private static readonly Random Random = new Random();
         // Dernière variation réelle connue (en %) : conservée si l'API ne répond plus
-        private static readonly Dictionary<string, double> RealChanges = new Dictionary<string, double>();
+        private static readonly ConcurrentDictionary<string, double> RealChanges = new ConcurrentDictionary<string, double>();
         private static BourseConfig _config = new BourseConfig();
 
         private static HttpClient CreateClient()
